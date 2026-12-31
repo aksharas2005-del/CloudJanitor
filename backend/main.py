@@ -1,5 +1,7 @@
 
 from fastapi import FastAPI
+from fastapi.responses import JSONResponse
+from backend.aws_connection import check_aws_connection
 
 app = FastAPI(
     title="CloudJanitor API",
@@ -23,3 +25,16 @@ def health_check():
         "status": "healthy",
         "service": "cloudjanitor-backend"
     }
+
+
+@app.get("/aws/status")
+def aws_status():
+    result = check_aws_connection()
+
+    if result["status"] == "disconnected":
+        return JSONResponse(
+            status_code=503,
+            content=result
+        )
+
+    return result
