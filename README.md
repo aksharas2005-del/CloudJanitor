@@ -1,12 +1,8 @@
+﻿
 
+# CloudJanitor
 
-\# CloudJanitor
-
-
-
-\## Project Overview
-
-
+## Project Overview
 
 CloudJanitor is a cloud infrastructure management,
 
@@ -14,117 +10,90 @@ maintenance, monitoring and cost optimization system
 
 designed for AWS environments.
 
-
-
 The project integrates Kubernetes, DevOps, infrastructure
 
 automation, security, observability and FinOps practices.
 
+## Project Objectives
 
+- Identify idle and underutilized AWS resources.
 
-\## Project Objectives
+- Analyze cloud resource utilization and costs.
 
+- Provide resource optimization recommendations.
 
+- Perform controlled resource cleanup with approval.
 
-\- Identify idle and underutilized AWS resources.
+- Implement Kubernetes-based application deployment.
 
-\- Analyze cloud resource utilization and costs.
+- Automate application updates through CI/CD pipelines.
 
-\- Provide resource optimization recommendations.
+- Monitor infrastructure using Grafana and Prometheus.
 
-\- Perform controlled resource cleanup with approval.
+- Implement load balancing and cloud security layers.
 
-\- Implement Kubernetes-based application deployment.
+- Support backup and disaster recovery.
 
-\- Automate application updates through CI/CD pipelines.
+- Provide proactive monitoring and alerting.
 
-\- Monitor infrastructure using Grafana and Prometheus.
+## Planned Technology Stack
 
-\- Implement load balancing and cloud security layers.
+- Python
 
-\- Support backup and disaster recovery.
+- FastAPI
 
-\- Provide proactive monitoring and alerting.
+- Streamlit
 
+- AWS Boto3
 
+- Docker
 
-\## Planned Technology Stack
+- Kubernetes
 
+- Terraform
 
+- Git and GitHub
 
-\- Python
+- GitHub Actions
 
-\- FastAPI
+- Grafana
 
-\- Streamlit
+- Prometheus
 
-\- AWS Boto3
+- Amazon Web Services
 
-\- Docker
+## Project Structure
 
-\- Kubernetes
+- backend/ - Backend application and AWS automation
 
-\- Terraform
+- frontend/ - User interface
 
-\- Git and GitHub
+- kubernetes/ - Kubernetes deployment configurations
 
-\- GitHub Actions
+- monitoring/ - Monitoring dashboards and alerting
 
-\- Grafana
+- terraform/ - AWS infrastructure provisioning
 
-\- Prometheus
+- scripts/ - Automation and maintenance scripts
 
-\- Amazon Web Services
+- tests/ - Application and infrastructure testing
 
+- docs/ - Project documentation
 
-
-\## Project Structure
-
-
-
-\- backend/ - Backend application and AWS automation
-
-\- frontend/ - User interface
-
-\- kubernetes/ - Kubernetes deployment configurations
-
-\- monitoring/ - Monitoring dashboards and alerting
-
-\- terraform/ - AWS infrastructure provisioning
-
-\- scripts/ - Automation and maintenance scripts
-
-\- tests/ - Application and infrastructure testing
-
-\- docs/ - Project documentation
-
-
-
-\## Security
-
-
+## Security
 
 AWS credentials and sensitive configuration files
 
 must never be committed to the repository.
 
-
-
 Resource cleanup will require safety checks and approval.
 
-
-
-\## Project Status
-
-
+## Project Status
 
 Under development.
-
-
 
 Local development environment and Kubernetes cluster
 
 have been successfully configured.
-
 
 
