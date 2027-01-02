@@ -56,3 +56,30 @@ def discover_ebs_volumes():
         "total_volumes": len(volumes),
         "volumes": volumes
     }
+
+
+def discover_ebs_snapshots():
+    ec2 = boto3.client("ec2", region_name=AWS_REGION)
+
+    snapshots = []
+
+    paginator = ec2.get_paginator("describe_snapshots")
+
+    for page in paginator.paginate(OwnerIds=["self"]):
+        for snapshot in page["Snapshots"]:
+            snapshots.append({
+                "snapshot_id": snapshot["SnapshotId"],
+                "volume_id": snapshot.get("VolumeId"),
+                "volume_size_gib": snapshot["VolumeSize"],
+                "state": snapshot["State"],
+                "start_time": snapshot["StartTime"].isoformat(),
+                "encrypted": snapshot["Encrypted"],
+                "description": snapshot.get("Description", "")
+            })
+
+    return {
+        "region": AWS_REGION,
+        "resource_type": "EBS_SNAPSHOT",
+        "total_snapshots": len(snapshots),
+        "snapshots": snapshots
+    }

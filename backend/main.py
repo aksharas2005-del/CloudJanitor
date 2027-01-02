@@ -5,7 +5,8 @@ from botocore.exceptions import BotoCoreError, ClientError
 from backend.aws_connection import check_aws_connection
 from backend.resource_discovery import (
     discover_ec2_instances,
-    discover_ebs_volumes
+    discover_ebs_volumes,
+    discover_ebs_snapshots
 )
 
 app = FastAPI(
@@ -71,5 +72,20 @@ def ebs_resources():
             content={
                 "status": "error",
                 "message": "Unable to discover EBS volumes"
+            }
+        )
+
+
+@app.get("/aws/resources/snapshots")
+def snapshot_resources():
+    try:
+        return discover_ebs_snapshots()
+
+    except (BotoCoreError, ClientError):
+        return JSONResponse(
+            status_code=503,
+            content={
+                "status": "error",
+                "message": "Unable to discover EBS snapshots"
             }
         )
